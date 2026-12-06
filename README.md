@@ -102,6 +102,7 @@ Questions or ideas? Start a [discussion](https://github.com/metraflaxtech-png/ag
 Thanks to everyone who has contributed:
 
 - [@DAONLYGREATMAN](https://github.com/DAONLYGREATMAN) — `api-design-review`, `error-handling-review`, `add-logging-and-observability`, and `dockerfile-review` skills
+- [@s1reyash](https://github.com/s1reyash) — `flaky-test-investigation` skill
 
 ## License
 
