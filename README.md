@@ -60,6 +60,7 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 
 | Skill | What it does |
 |---|---|
+| [`accessibility-audit`](skills/accessibility-audit/SKILL.md) | Audit a web UI change for common WCAG 2.2 issues and report findings by criterion with fixes. |
 | [`add-logging-and-observability`](skills/add-logging-and-observability/SKILL.md) | Add useful structured logs, metrics and traces without noise or sensitive-data leaks. |
 | [`api-design-review`](skills/api-design-review/SKILL.md) | Review REST or GraphQL API changes for compatibility, security boundaries and client usability. |
 | [`changelog-entry`](skills/changelog-entry/SKILL.md) | Write user-facing changelog entries in Keep a Changelog format from commits or a diff. |
