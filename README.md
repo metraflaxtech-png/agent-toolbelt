@@ -5,7 +5,7 @@
 <a href="https://github.com/metraflaxtech-png/agent-toolbelt/actions/workflows/validate-skills.yml"><img alt="Validate skills on main" src="https://github.com/metraflaxtech-png/agent-toolbelt/actions/workflows/validate-skills.yml/badge.svg?branch=main"></a>
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
 <a href=".github/workflows/validate-skills.yml"><img alt="CI runs on Python 3.12 and Linux" src="https://img.shields.io/badge/CI%20runtime-Python%203.12%20%7C%20Linux-413075.svg"></a>
-
+https://github.com/taniyamohammad77
 <p><strong>Give coding agents a checklist worth following.</strong></p>
 
 <img src="assets/hero.svg" alt="A terminal checks the skill files and generated rules, then reports 19 skills validated." width="960">
@@ -58,6 +58,7 @@ cd agent-toolbelt
 ```
 
 Or copy a folder by hand: `cp -r skills/code-review ~/.claude/skills/`. Agents can pick a skill by its `description`, or you can ask for it by name ("use the code-review skill on my staged changes").
+Note: Rerunning the installer replaces the selected `SKILL.md` or project rule file (`rule.mdc`). Other files alongside them are left unchanged. Keep local edits in a separate file if you want them to survive an update.
 
 ### Install project rules
 
