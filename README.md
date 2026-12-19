@@ -8,7 +8,7 @@
 
 <p><strong>Give coding agents a checklist worth following.</strong></p>
 
-<img src="assets/hero.svg" alt="A terminal checks the skill files and generated rules, then reports 19 skills validated." width="960">
+<img src="assets/hero.svg" alt="A terminal checks the skill files and generated rules, then reports 20 skills validated." width="960">
 
 </div>
 
@@ -86,6 +86,7 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`commit-message`](skills/commit-message/SKILL.md) | Write a clear Conventional Commits message from the staged changes. |
 | [`dependency-upgrade`](skills/dependency-upgrade/SKILL.md) | Upgrade a project's dependency (or all outdated ones) safely by reading changelogs, bumping in small batches, and verifying with tests. |
 | [`dockerfile-review`](skills/dockerfile-review/SKILL.md) | Review container builds for security, reproducibility, image size and runtime reliability. |
+| [`docs-example-check`](skills/docs-example-check/SKILL.md) | Verify that documented commands and examples actually run and match the docs. |
 | [`error-handling-review`](skills/error-handling-review/SKILL.md) | Review failure paths, swallowed errors, retries, timeouts and cleanup behavior. |
 | [`explain-codebase`](skills/explain-codebase/SKILL.md) | Build a quick, accurate mental map of an unfamiliar repository (purpose, structure, entry points, data flow, how to run and test). |
 | [`flaky-test-investigation`](skills/flaky-test-investigation/SKILL.md) | Investigate and fix intermittent or flaky tests using repeatable reproduction, root-cause isolation, and multi-run verification. |
