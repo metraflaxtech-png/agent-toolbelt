@@ -29,7 +29,7 @@ def validate(dirs, *, check_rules=True):
             continue
         try:
             meta, body = split_frontmatter(f.read_text(encoding="utf-8"))
-        except ValueError as e:
+        except (OSError, ValueError) as e:
             err(d.name, f"SKILL.md: {e}")
             continue
         for key in ("name", "description"):

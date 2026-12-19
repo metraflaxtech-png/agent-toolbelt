@@ -60,6 +60,33 @@ class ValidatorTests(unittest.TestCase):
             self.assertIn("missing SKILL.md", validate([Path(temp)])[0])
         self.assertEqual(validate([]), ["no skills found in skills/"])
 
+    def test_unreadable_skill_md_does_not_stop_validation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            unreadable = Path(temp) / "broken"
+            unreadable.mkdir()
+            skill_file = unreadable / "SKILL.md"
+            skill_file.write_text("---\nname: broken\ndescription: A fixture for unreadable tests\n---\n\n# Broken\n", encoding="utf-8")
+            other = Path(temp) / "other"
+            other.mkdir()
+
+            original_read_text = Path.read_text
+
+            def flaky_read_text(path_self, *args, **kwargs):
+                if path_self == skill_file:
+                    raise OSError("permission denied")
+                return original_read_text(path_self, *args, **kwargs)
+
+            stderr = StringIO()
+            with patch("validate_skills.skill_dirs", return_value=[unreadable, other]):
+                with patch.object(Path, "read_text", flaky_read_text):
+                    with redirect_stderr(stderr):
+                        self.assertEqual(main([]), 1)
+            message = stderr.getvalue()
+            self.assertIn("skills/broken: SKILL.md", message)
+            self.assertIn("permission denied", message)
+            self.assertIn("skills/other: missing SKILL.md", message)
+            self.assertNotIn("Traceback", message)
+
 
 @unittest.skipUnless(os.name == "posix", "installer requires Bash")
 class InstallerTests(unittest.TestCase):
