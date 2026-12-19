@@ -44,6 +44,13 @@ git clone https://github.com/metraflaxtech-png/agent-toolbelt.git
 cd agent-toolbelt
 ```
 
+To see the supported targets and options without installing anything, run
+`./scripts/install.sh --help`.
+
+Passing a target without skill names installs **all** skills for that target.
+Running `./scripts/install.sh` without a target instead prints usage to stderr
+and exits with status 2. It does not install anything.
+
 ### Install skill files
 
 ```bash
