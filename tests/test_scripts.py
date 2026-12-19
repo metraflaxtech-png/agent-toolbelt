@@ -34,6 +34,16 @@ class ValidatorTests(unittest.TestCase):
     def test_render_cursor_rule_escapes_literal_backslashes(self):
         rule = render_cursor_rule({"description": r"Check C:\tools\bin"}, "# Demo\n")
         self.assertEqual(rule.splitlines()[1], r'description: "Check C:\\tools\\bin"')
+    def test_missing_skills_directory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            skills = Path(temp) / "skills"
+            with patch("skilllib.SKILLS_DIR", skills):
+                for args in ([], ["--refresh"]):
+                    with self.subTest(args=args), redirect_stderr(StringIO()) as stderr:
+                        self.assertEqual(main(args), 1)
+                        self.assertIn("no skills found in skills/", stderr.getvalue())
+                        self.assertNotIn("Traceback", stderr.getvalue())
+                        self.assertFalse(skills.exists())
 
     def test_description_length_boundaries(self):
         with tempfile.TemporaryDirectory() as temp:
