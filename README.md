@@ -89,6 +89,7 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`error-handling-review`](skills/error-handling-review/SKILL.md) | Review failure paths, swallowed errors, retries, timeouts and cleanup behavior. |
 | [`explain-codebase`](skills/explain-codebase/SKILL.md) | Build a quick, accurate mental map of an unfamiliar repository (purpose, structure, entry points, data flow, how to run and test). |
 | [`flaky-test-investigation`](skills/flaky-test-investigation/SKILL.md) | Investigate and fix intermittent or flaky tests using repeatable reproduction, root-cause isolation, and multi-run verification. |
+| [`migration-order-review`](skills/migration-order-review/SKILL.md) | Review the ordering of a database schema change and the app rollout around it so old and new code can overlap safely. |
 | [`performance-profiling`](skills/performance-profiling/SKILL.md) | Find and fix a real performance bottleneck by measuring a baseline, profiling the hot path, changing one thing, and re-measuring. |
 | [`pr-description`](skills/pr-description/SKILL.md) | Generate a pull request title and description from the branch's commits and diff. |
 | [`safe-refactor`](skills/safe-refactor/SKILL.md) | Restructure code without changing behavior, in small verified steps. |
