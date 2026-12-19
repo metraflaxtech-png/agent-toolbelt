@@ -8,7 +8,7 @@
 
 <p><strong>Give coding agents a checklist worth following.</strong></p>
 
-<img src="assets/hero.svg" alt="A terminal checks the skill files and generated rules, then reports 19 skills validated." width="960">
+<img src="assets/hero.svg" alt="A terminal checks the skill files and generated rules, then reports 20 skills validated." width="960">
 
 </div>
 
@@ -95,6 +95,7 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`security-check`](skills/security-check/SKILL.md) | Audit code or a diff for common security vulnerabilities (injection, authz gaps, secrets, unsafe deserialization, SSRF, path traversal) and report exploitable issues with fixes. |
 | [`sql-migration-review`](skills/sql-migration-review/SKILL.md) | Review a database schema migration for data loss, locking, rollback and compatibility problems before it runs in production. |
 | [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Find the root cause of a bug using a reproduce-isolate-hypothesize-verify loop instead of guessing. |
+| [`verify-cli-exit-codes`](skills/verify-cli-exit-codes/SKILL.md) | Verify an existing CLI command's exit status, stdout and stderr for success, bad usage and runtime failure as a script calls it. |
 | [`write-docs`](skills/write-docs/SKILL.md) | Write or improve developer documentation (README, how-to, API reference, docstrings) that is accurate and verified against the code. |
 | [`write-tests`](skills/write-tests/SKILL.md) | Write focused, maintainable unit tests for existing code using the project's own test framework and conventions. |
 
