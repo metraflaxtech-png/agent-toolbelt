@@ -216,6 +216,33 @@ class ValidatorTests(unittest.TestCase):
                 self.assertEqual(main(["--refresh"]), 0)
                 self.assertEqual(rule.stat().st_mtime_ns, before)
 
+    def test_refresh_rejects_name_mismatch_with_folder(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / "demo"
+            folder.mkdir()
+            skill = folder / "SKILL.md"
+            rule = folder / "rule.mdc"
+            description = "A fixture for validator tests"
+            body = "# Demo\n"
+            skill.write_text(
+                f"---\nname: another-skill\ndescription: {description}\n---\n\n{body}",
+                encoding="utf-8",
+            )
+
+            stderr = StringIO()
+            with patch("validate_skills.skill_dirs", return_value=[folder]):
+                with redirect_stderr(stderr):
+                    self.assertEqual(main(["--refresh"]), 1)
+                self.assertIn("skills/demo: name 'another-skill' must match the folder name 'demo'", stderr.getvalue())
+                self.assertFalse(rule.exists())
+
+                skill.write_text(
+                    f"---\nname: demo\ndescription: {description}\n---\n\n{body}",
+                    encoding="utf-8",
+                )
+                self.assertEqual(main(["--refresh"]), 0)
+                self.assertEqual(rule.read_text(encoding="utf-8"), render_cursor_rule({"description": description}, body))
+
     def test_invalid_utf8_rule_does_not_stop_validation(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp) / "demo"
