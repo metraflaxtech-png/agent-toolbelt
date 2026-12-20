@@ -131,6 +131,7 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`feature-flag-review`](skills/feature-flag-review/SKILL.md) | Review a feature flag or experiment change for safe defaults, off-path behavior, rollout observability, and cleanup. |
 | [`flaky-test-investigation`](skills/flaky-test-investigation/SKILL.md) | Investigate and fix intermittent or flaky tests using repeatable reproduction, root-cause isolation, and multi-run verification. |
 | [`json-output-compatibility`](skills/json-output-compatibility/SKILL.md) | Review CLI or API JSON output changes for script compatibility, checking removed fields, type changes, and absent-vs-null keys. |
+| [`minimal-reproduction`](skills/minimal-reproduction/SKILL.md) | Turn a bug report into a minimal, standalone reproduction in a clean temporary directory with exact commands, environment details, and observed vs expected output. |
 | [`performance-profiling`](skills/performance-profiling/SKILL.md) | Find and fix a real performance bottleneck by measuring a baseline, profiling the hot path, changing one thing, and re-measuring. |
 | [`pr-description`](skills/pr-description/SKILL.md) | Generate a pull request title and description from the branch's commits and diff. |
 | [`safe-refactor`](skills/safe-refactor/SKILL.md) | Restructure code without changing behavior, in small verified steps. |
