@@ -106,3 +106,14 @@ Copy the blocks you want into your project's `AGENTS.md` (or `CLAUDE.md`). Edit 
 - Run setup before the tests and reset after them, so each run starts from a known state.
 - If the database tests could not run (database unavailable, setup failed, or URL not set), report that plainly with the reason. Do not report the suite as passing.
 ```
+
+## Manual browser checks
+
+```markdown
+## Manual browser checks
+- Start: `[start command, e.g. npm run dev]`
+- Route and fixture: `[route, e.g. /dashboard]`, using `[test fixture, e.g. mock-user]`
+- Viewports: check the changed flow at desktop (`[e.g. 1280px]`) and phone (`[e.g. 375px]`) sizes.
+- Observations: describe one concrete observation each for normal, empty, and error states where applicable.
+```
+
