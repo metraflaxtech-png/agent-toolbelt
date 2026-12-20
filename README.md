@@ -122,6 +122,7 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`add-logging-and-observability`](skills/add-logging-and-observability/SKILL.md) | Add useful structured logs, metrics and traces without noise or sensitive-data leaks. |
 | [`api-design-review`](skills/api-design-review/SKILL.md) | Review REST or GraphQL API changes for compatibility, security boundaries and client usability. |
 | [`changelog-entry`](skills/changelog-entry/SKILL.md) | Write user-facing changelog entries in Keep a Changelog format from commits or a diff. |
+| [`cli-compatibility-review`](skills/cli-compatibility-review/SKILL.md) | Review CLI flag renames, changed defaults, and exit-code changes for script compatibility and deprecation paths. |
 | [`code-review`](skills/code-review/SKILL.md) | Review a diff or set of changed files for correctness, risk and maintainability, and report findings ranked by severity. |
 | [`commit-message`](skills/commit-message/SKILL.md) | Write a clear Conventional Commits message from the staged changes. |
 | [`dependency-upgrade`](skills/dependency-upgrade/SKILL.md) | Upgrade a project's dependency (or all outdated ones) safely by reading changelogs, bumping in small batches, and verifying with tests. |
