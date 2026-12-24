@@ -16,13 +16,27 @@ A curated set of reusable skills and project instructions for coding agents. Eac
 
 ## 30-second quickstart
 
+From your project directory, preview one rule using the [v0.1.0 release](https://github.com/metraflaxtech-png/agent-toolbelt/releases/tag/v0.1.0):
+
 ```bash
-git clone https://github.com/metraflaxtech-png/agent-toolbelt.git
-cd agent-toolbelt
-python3 scripts/validate_skills.py --refresh
+scratch=$(mktemp -d)
+git clone --depth 1 --branch v0.1.0 https://github.com/metraflaxtech-png/agent-toolbelt.git "$scratch/toolbelt"
+"$scratch/toolbelt/scripts/install.sh" cursor code-review --dry-run
 ```
 
-Start with the [code review skill](skills/code-review/SKILL.md) or [project instruction snippets](snippets/AGENTS.md). First PR? Pick an [open starter issue](https://github.com/metraflaxtech-png/agent-toolbelt/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee).
+This creates no files in your project. If the plan looks right, repeat the last command without `--dry-run`.
+
+Read the [code review skill](skills/code-review/SKILL.md), browse the [latest skills](#skills), or use the [project instruction snippets](snippets/AGENTS.md).
+
+### Discover skills
+
+With Node.js 22.20 or newer, list the latest skills without installing them:
+
+```bash
+DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx --yes skills@1.12.2 add metraflaxtech-png/agent-toolbelt --list
+```
+
+Changing JSON output? Try the [JSON output compatibility skill](skills/json-output-compatibility/SKILL.md) on [Branchweft's runnable Review Delta example](https://github.com/metraflaxtech-png/branchweft/blob/main/docs/review-json.md).
 
 ## Why this exists
 
@@ -155,7 +169,7 @@ skills/<name>/
 
 Contributions are what make this useful, and the easiest first PR is one new skill (about 15 minutes).
 
-1. Pick an idea from the [good first issues](https://github.com/metraflaxtech-png/agent-toolbelt/labels/good%20first%20issue) or propose your own.
+1. Check [good first issues](https://github.com/metraflaxtech-png/agent-toolbelt/labels/good%20first%20issue), issue comments, and [open PRs](https://github.com/metraflaxtech-png/agent-toolbelt/pulls) before starting, or propose your own.
 2. Follow the template in [CONTRIBUTING.md](CONTRIBUTING.md).
 3. Run `python3 scripts/validate_skills.py --refresh`.
 4. Open a PR. CI runs the same checks.
