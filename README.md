@@ -154,6 +154,7 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`security-check`](skills/security-check/SKILL.md) | Audit code or a diff for common security vulnerabilities (injection, authz gaps, secrets, unsafe deserialization, SSRF, path traversal) and report exploitable issues with fixes. |
 | [`sql-migration-review`](skills/sql-migration-review/SKILL.md) | Review a database schema migration for data loss, locking, rollback and compatibility problems before it runs in production. |
 | [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Find the root cause of a bug using a reproduce-isolate-hypothesize-verify loop instead of guessing. |
+| [`write-adr`](skills/write-adr/SKILL.md) | Turn a design discussion, RFC, or pull request into a short Architecture Decision Record. |
 | [`write-docs`](skills/write-docs/SKILL.md) | Write or improve developer documentation (README, how-to, API reference, docstrings) that is accurate and verified against the code. |
 | [`write-tests`](skills/write-tests/SKILL.md) | Write focused, maintainable unit tests for existing code using the project's own test framework and conventions. |
 
