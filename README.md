@@ -124,6 +124,7 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`changelog-entry`](skills/changelog-entry/SKILL.md) | Write user-facing changelog entries in Keep a Changelog format from commits or a diff. |
 | [`code-review`](skills/code-review/SKILL.md) | Review a diff or set of changed files for correctness, risk and maintainability, and report findings ranked by severity. |
 | [`commit-message`](skills/commit-message/SKILL.md) | Write a clear Conventional Commits message from the staged changes. |
+| [`config-compatibility-review`](skills/config-compatibility-review/SKILL.md) | Review config precedence, old defaults, invalid values, and deprecations before merging. |
 | [`dependency-upgrade`](skills/dependency-upgrade/SKILL.md) | Upgrade a project's dependency (or all outdated ones) safely by reading changelogs, bumping in small batches, and verifying with tests. |
 | [`dockerfile-review`](skills/dockerfile-review/SKILL.md) | Review container builds for security, reproducibility, image size and runtime reliability. |
 | [`error-handling-review`](skills/error-handling-review/SKILL.md) | Review failure paths, swallowed errors, retries, timeouts and cleanup behavior. |
