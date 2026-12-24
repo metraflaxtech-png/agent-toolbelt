@@ -131,6 +131,7 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`explain-codebase`](skills/explain-codebase/SKILL.md) | Build a quick, accurate mental map of an unfamiliar repository (purpose, structure, entry points, data flow, how to run and test). |
 | [`feature-flag-review`](skills/feature-flag-review/SKILL.md) | Review a feature flag or experiment change for safe defaults, off-path behavior, rollout observability, and cleanup. |
 | [`flaky-test-investigation`](skills/flaky-test-investigation/SKILL.md) | Investigate and fix intermittent or flaky tests using repeatable reproduction, root-cause isolation, and multi-run verification. |
+| [`golden-file-review`](skills/golden-file-review/SKILL.md) | Review fixture updates, identify unstable output, and verify intentional snapshot changes. |
 | [`incident-postmortem`](skills/incident-postmortem/SKILL.md) | Turn incident evidence into a blameless timeline, causal analysis and prioritized follow-up actions. |
 | [`json-output-compatibility`](skills/json-output-compatibility/SKILL.md) | Review CLI or API JSON output changes for script compatibility, checking removed fields, type changes, and absent-vs-null keys. |
 | [`performance-profiling`](skills/performance-profiling/SKILL.md) | Find and fix a real performance bottleneck by measuring a baseline, profiling the hot path, changing one thing, and re-measuring. |
