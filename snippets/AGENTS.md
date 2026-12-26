@@ -106,3 +106,15 @@ Copy the blocks you want into your project's `AGENTS.md` (or `CLAUDE.md`). Edit 
 - Run setup before the tests and reset after them, so each run starts from a known state.
 - If the database tests could not run (database unavailable, setup failed, or URL not set), report that plainly with the reason. Do not report the suite as passing.
 ```
+
+## Feature-flagged hot path
+
+```markdown
+## Feature flags
+- Flag name & owner: `[FLAG_NAME]`; remove after `[release/rollout milestone]` (owner: `[team or @handle]`).
+- Existing default: `[off / false]` in `[config/flags.ts]` — never change the default without updating callers and tests.
+- Check every path: verify both flag-off and flag-on behavior on the hot path, including error/fallback cases when the flagged path raises or returns empty/invalid input. Keep the check self-contained using in-memory stubs or local fixtures (no external service or real credentials).
+- Example check (from the repository root):
+  `FLAG_NAME=0 npm test -- tests/hot_path.test.ts && FLAG_NAME=1 npm test -- tests/hot_path.test.ts`
+- Report exact results for both states; never declare a flagged change verified after testing only the enabled branch.
+```
