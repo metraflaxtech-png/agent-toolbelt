@@ -118,3 +118,13 @@ Copy the blocks you want into your project's `AGENTS.md` (or `CLAUDE.md`). Edit 
   `FLAG_NAME=0 npm test -- tests/hot_path.test.ts && FLAG_NAME=1 npm test -- tests/hot_path.test.ts`
 - Report exact results for both states; never declare a flagged change verified after testing only the enabled branch.
 ```
+
+## Manual browser checks
+
+```markdown
+## Manual browser checks
+- Start: `[start command, e.g. npm run dev]`
+- Route and fixture: `[route, e.g. /dashboard]`, using `[test fixture, e.g. mock-user]`
+- Viewports: check the changed flow at desktop (`[e.g. 1280px]`) and phone (`[e.g. 375px]`) sizes.
+- Observations: describe one concrete observation each for normal, empty, and error states where applicable.
+```

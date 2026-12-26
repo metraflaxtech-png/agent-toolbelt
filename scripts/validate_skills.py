@@ -70,7 +70,10 @@ def main(argv=None):
     parser.add_argument("--refresh", action="store_true",
                         help="Validate sources, regenerate rules, then check them")
     args = parser.parse_args(argv)
-    dirs = skill_dirs()
+    try:
+        dirs = skill_dirs()
+    except FileNotFoundError:
+        dirs = []
     errors = validate(dirs, check_rules=not args.refresh)
     if args.refresh and not errors:
         for folder in dirs:
