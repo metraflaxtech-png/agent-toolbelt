@@ -141,6 +141,7 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`commit-message`](skills/commit-message/SKILL.md) | Write a clear Conventional Commits message from the staged changes. |
 | [`config-compatibility-review`](skills/config-compatibility-review/SKILL.md) | Review config precedence, old defaults, invalid values, and deprecations before merging. |
 | [`dependency-upgrade`](skills/dependency-upgrade/SKILL.md) | Upgrade a project's dependency (or all outdated ones) safely by reading changelogs, bumping in small batches, and verifying with tests. |
+| [`deterministic-fixture-review`](skills/deterministic-fixture-review/SKILL.md) | Trace variable test inputs and check whether a neighboring test changes the result. |
 | [`dockerfile-review`](skills/dockerfile-review/SKILL.md) | Review container builds for security, reproducibility, image size and runtime reliability. |
 | [`error-handling-review`](skills/error-handling-review/SKILL.md) | Review failure paths, swallowed errors, retries, timeouts and cleanup behavior. |
 | [`explain-codebase`](skills/explain-codebase/SKILL.md) | Build a quick, accurate mental map of an unfamiliar repository (purpose, structure, entry points, data flow, how to run and test). |
