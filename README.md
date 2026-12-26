@@ -82,8 +82,9 @@ creates no files or directories. Existing files outside the selected
 managed paths are never part of the plan.
 
 Remove `--dry-run` to apply the plan. Changed files are still replaced;
-back up your edits if you want to keep them. The installer checks the
-whole selection before its first write. The preview is not a transaction
+back up your edits if you want to keep them. A reinstall replaces only selected
+managed files; other files alongside them remain unchanged. The installer checks
+the whole selection before its first write. The preview is not a transaction
 or a guarantee against concurrent changes or later I/O failures.
 
 To reproduce the banner from the root of a clone:
@@ -124,6 +125,15 @@ Run this inside your project:
 
 This copies `rule.mdc` files into `.cursor/rules/`. They are "agent requested" rules: The editor attaches one when its description matches your request, or you can `@`-mention it.
 
+### Remove one installed skill
+
+To remove `commit-message` from one project, open the project's root and identify the managed file for your install target:
+
+- Project skill (`--project`): `.claude/skills/commit-message/SKILL.md`
+- Project rule: `.cursor/rules/commit-message.mdc`
+
+Check for local edits you want to keep, then delete only that file. Keep neighboring files and the source checkout intact.
+
 ### Use project instructions
 
 Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/AGENTS.md`](snippets/AGENTS.md) for ready-made project-instructions blocks.
@@ -136,13 +146,16 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`add-logging-and-observability`](skills/add-logging-and-observability/SKILL.md) | Add useful structured logs, metrics and traces without noise or sensitive-data leaks. |
 | [`api-design-review`](skills/api-design-review/SKILL.md) | Review REST or GraphQL API changes for compatibility, security boundaries and client usability. |
 | [`changelog-entry`](skills/changelog-entry/SKILL.md) | Write user-facing changelog entries in Keep a Changelog format from commits or a diff. |
+| [`ci-workflow-review`](skills/ci-workflow-review/SKILL.md) | Review CI workflow files for trigger safety, least-privilege permissions, action pins and script injection. |
 | [`cli-compatibility-review`](skills/cli-compatibility-review/SKILL.md) | Review CLI flag renames, changed defaults, and exit-code changes for script compatibility and deprecation paths. |
 | [`code-review`](skills/code-review/SKILL.md) | Review a diff or set of changed files for correctness, risk and maintainability, and report findings ranked by severity. |
 | [`commit-message`](skills/commit-message/SKILL.md) | Write a clear Conventional Commits message from the staged changes. |
 | [`config-compatibility-review`](skills/config-compatibility-review/SKILL.md) | Review config precedence, old defaults, invalid values, and deprecations before merging. |
+| [`csv-export-review`](skills/csv-export-review/SKILL.md) | Check exported CSV files for changes in column order, quoting, encoding and missing fields. |
 | [`dependency-upgrade`](skills/dependency-upgrade/SKILL.md) | Upgrade a project's dependency (or all outdated ones) safely by reading changelogs, bumping in small batches, and verifying with tests. |
 | [`deterministic-fixture-review`](skills/deterministic-fixture-review/SKILL.md) | Trace variable test inputs and check whether a neighboring test changes the result. |
 | [`dockerfile-review`](skills/dockerfile-review/SKILL.md) | Review container builds for security, reproducibility, image size and runtime reliability. |
+| [`docs-example-check`](skills/docs-example-check/SKILL.md) | Verify that documented commands and examples actually run and match the docs. |
 | [`error-handling-review`](skills/error-handling-review/SKILL.md) | Review failure paths, swallowed errors, retries, timeouts and cleanup behavior. |
 | [`explain-codebase`](skills/explain-codebase/SKILL.md) | Build a quick, accurate mental map of an unfamiliar repository (purpose, structure, entry points, data flow, how to run and test). |
 | [`feature-flag-review`](skills/feature-flag-review/SKILL.md) | Review a feature flag or experiment change for safe defaults, off-path behavior, rollout observability, and cleanup. |
@@ -151,13 +164,16 @@ Paste the body of a `SKILL.md` into your `AGENTS.md`, or start from [`snippets/A
 | [`incident-postmortem`](skills/incident-postmortem/SKILL.md) | Turn incident evidence into a blameless timeline, causal analysis and prioritized follow-up actions. |
 | [`json-output-compatibility`](skills/json-output-compatibility/SKILL.md) | Review CLI or API JSON output changes for script compatibility, checking removed fields, type changes, and absent-vs-null keys. |
 | [`migration-order-review`](skills/migration-order-review/SKILL.md) | Review schema and application rollout ordering for mixed-version compatibility and safe rollback. |
+| [`minimal-reproduction`](skills/minimal-reproduction/SKILL.md) | Turn a bug report into a minimal, standalone reproduction in a clean temporary directory with exact commands, environment details, and observed vs expected output. |
 | [`performance-profiling`](skills/performance-profiling/SKILL.md) | Find and fix a real performance bottleneck by measuring a baseline, profiling the hot path, changing one thing, and re-measuring. |
 | [`pr-description`](skills/pr-description/SKILL.md) | Generate a pull request title and description from the branch's commits and diff. |
 | [`python-deprecation-review`](skills/python-deprecation-review/SKILL.md) | Check where a Python deprecation warning points and verify that both the old call and its replacement work during migration. |
+| [`release-checklist`](skills/release-checklist/SKILL.md) | Walk through cutting a software release safely by verifying version, changelog, CI, breaking changes, and producing release notes and commands. |
 | [`safe-refactor`](skills/safe-refactor/SKILL.md) | Restructure code without changing behavior, in small verified steps. |
 | [`security-check`](skills/security-check/SKILL.md) | Audit code or a diff for common security vulnerabilities (injection, authz gaps, secrets, unsafe deserialization, SSRF, path traversal) and report exploitable issues with fixes. |
 | [`sql-migration-review`](skills/sql-migration-review/SKILL.md) | Review a database schema migration for data loss, locking, rollback and compatibility problems before it runs in production. |
 | [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Find the root cause of a bug using a reproduce-isolate-hypothesize-verify loop instead of guessing. |
+| [`verify-cli-exit-codes`](skills/verify-cli-exit-codes/SKILL.md) | Verify an existing CLI command's exit status, stdout and stderr for success, bad usage and runtime failure as a script calls it. |
 | [`write-adr`](skills/write-adr/SKILL.md) | Turn a design discussion, RFC, or pull request into a short Architecture Decision Record. |
 | [`write-docs`](skills/write-docs/SKILL.md) | Write or improve developer documentation (README, how-to, API reference, docstrings) that is accurate and verified against the code. |
 | [`write-tests`](skills/write-tests/SKILL.md) | Write focused, maintainable unit tests for existing code using the project's own test framework and conventions. |
@@ -209,10 +225,13 @@ Thanks to everyone who has had a pull request merged.
 - [@ashishdhillon](https://github.com/ashishdhillon)
 - [@AyushPaul26](https://github.com/AyushPaul26)
 - [@Brilliancoder](https://github.com/Brilliancoder)
+- [@Dani-Google](https://github.com/Dani-Google)
 - [@DAONLYGREATMAN](https://github.com/DAONLYGREATMAN)
 - [@exitliqllm](https://github.com/exitliqllm)
 - [@Ganeshredd](https://github.com/Ganeshredd)
 - [@HarshavardhanreddyR](https://github.com/HarshavardhanreddyR)
+- [@hasan2733](https://github.com/hasan2733)
+- [@hunkyukang](https://github.com/hunkyukang)
 - [@ImagineNotChetng](https://github.com/ImagineNotChetng)
 - [@limeefun](https://github.com/limeefun)
 - [@loaff123](https://github.com/loaff123)
@@ -222,5 +241,7 @@ Thanks to everyone who has had a pull request merged.
 - [@s1reyash](https://github.com/s1reyash)
 - [@SatriaBagusNurhadianto](https://github.com/SatriaBagusNurhadianto)
 - [@Shanky085](https://github.com/Shanky085)
+- [@ShashankS1011](https://github.com/ShashankS1011)
+- [@taniyamohammad77](https://github.com/taniyamohammad77)
 - [@vashisht-k](https://github.com/vashisht-k)
 - [@VENKATESH7569](https://github.com/VENKATESH7569)

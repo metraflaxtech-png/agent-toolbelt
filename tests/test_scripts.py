@@ -42,6 +42,17 @@ class ValidatorTests(unittest.TestCase):
             rule.splitlines()[1], r'description: "Check \"C:\\tools\\\" before continuing."'
         )
 
+    def test_missing_skills_directory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            skills = Path(temp) / "skills"
+            with patch("skilllib.SKILLS_DIR", skills):
+                for args in ([], ["--refresh"]):
+                    with self.subTest(args=args), redirect_stderr(StringIO()) as stderr:
+                        self.assertEqual(main(args), 1)
+                        self.assertIn("no skills found in skills/", stderr.getvalue())
+                        self.assertNotIn("Traceback", stderr.getvalue())
+                        self.assertFalse(skills.exists())
+
     def test_description_length_boundaries(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp) / "demo"
@@ -758,3 +769,43 @@ class InstallerTests(unittest.TestCase):
                     (rules_dir / f"{name}.mdc").read_bytes(),
                     (ROOT / "skills" / name / "rule.mdc").read_bytes(),
                 )
+
+    def test_install_respects_umask_and_preserves_existing_mode(self):
+        with tempfile.TemporaryDirectory() as temp:
+            rules = Path(temp) / ".cursor" / "rules"
+            rules.mkdir(parents=True)
+            existing = rules / "code-review.mdc"
+            existing.write_text("old rule\n")
+            existing.chmod(0o640)
+
+            result = subprocess.run(
+                ["bash", str(ROOT / "scripts" / "install.sh"),
+                 "cursor", "code-review", "commit-message"],
+                cwd=temp, capture_output=True, text=True, umask=0o022,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(existing.stat().st_mode & 0o777, 0o640)
+            created = rules / "commit-message.mdc"
+            self.assertEqual(created.stat().st_mode & 0o777, 0o644)
+
+    def test_failed_mode_lookup_keeps_managed_file_and_no_stage(self):
+        with tempfile.TemporaryDirectory() as temp:
+            rules = Path(temp) / ".cursor" / "rules"
+            rules.mkdir(parents=True)
+            existing = rules / "code-review.mdc"
+            existing.write_text("old rule\n")
+            existing.chmod(0o640)
+            bin_dir = Path(temp) / "bin"
+            bin_dir.mkdir()
+            stat = bin_dir / "stat"
+            stat.write_text("#!/bin/sh\nexit 1\n")
+            stat.chmod(0o755)
+            result = subprocess.run(
+                ["bash", str(ROOT / "scripts" / "install.sh"), "cursor", "code-review"],
+                cwd=temp, capture_output=True, text=True,
+                env={**os.environ, "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"]},
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(existing.read_text(), "old rule\n")
+            self.assertEqual(existing.stat().st_mode & 0o777, 0o640)
+            self.assertEqual(list(rules.iterdir()), [existing])
