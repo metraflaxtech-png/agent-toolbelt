@@ -21,7 +21,7 @@ No dependencies are needed: the scripts use only the Python 3 standard library. 
 ```markdown
 ---
 name: your-skill-name
-description: One or two sentences: what the skill does AND when an agent should use it.
+description: "One or two sentences: what the skill does AND when an agent should use it."
 ---
 
 # Your skill name
